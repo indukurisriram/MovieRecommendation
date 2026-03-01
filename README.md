@@ -1,38 +1,63 @@
-# GrandLine Cinema - The Pirate Movie Hub 
+<div align="center">
+  <img src="static/img/logo.svg" alt="GrandLine Cinema Logo" width="200"/>
+  <h1>GrandLine Cinema</h1>
+  <p><strong>The Pirate Movie Hub - A modern, feature-rich movie recommendation platform</strong></p>
 
-A modern, feature-rich movie recommendation platform built with Django. **GrandLine Cinema** offers a sleek, "Netflix-style" browsing experience, complete with an immersive hero slider, real-time interactions, and personalized user profiles.
+  <!-- Badges -->
+  <p>
+    <a href="https://www.python.org/">
+      <img src="https://img.shields.io/badge/Python-3.8+-blue.svg" alt="Python Version">
+    </a>
+    <a href="https://www.djangoproject.com/">
+      <img src="https://img.shields.io/badge/Django-4.x-092E20.svg" alt="Django Version">
+    </a>
+    <a href="https://htmx.org/">
+      <img src="https://img.shields.io/badge/HTMX-1.9+-336699.svg" alt="HTMX">
+    </a>
+  </p>
+</div>
 
-![GrandLine Cinema](static/img/logo.svg)
+---
+
+## Overview
+
+**GrandLine Cinema** offers a sleek, "Netflix-style" browsing experience. Enjoy an immersive hero slider, real-time interactions, and personalized user profiles—all powered by a robust backend and an ultra-fast frontend.
 
 ## Key Features
 
 ### Immersive UI/UX
-*   **Cinematic Hero Slider:** A responsive, full-screen featured movie slider with video trailers and a smooth vignette effect.
-*   **Glassmorphism Design:** Modern, translucent UI elements for a premium feel.
-*   **Responsive Layout:** Fully optimized for desktop, tablet, and mobile devices.
+- **Cinematic Hero Slider:** A responsive, full-screen featured movie slider with video trailers and a smooth vignette effect.
+- **Glassmorphism Design:** Modern, translucent UI elements for a premium feel.
+- **Responsive Layout:** Fully optimized for desktop, tablet, and mobile devices.
 
 ### Discovery & Interaction
-*   **Smart Search:** Real-time search with **Voice Command** support ("Search for...") powered by HTMX and Web Speech API.
-*   **"Surprise Me" Machine:** A fun, slot-machine style random movie picker.
-*   **Advanced Filtering:** Browse by Genre (Action, Drama, etc.) and Language.
-*   **TV Shows:** Browse popular TV shows fetched from external APIs.
+- **Smart Search:** Real-time search with **Voice Command** support ("Search for...") powered by HTMX and Web Speech API.
+- **"Surprise Me" Machine:** A fun, slot-machine style random movie picker.
+- **Advanced Navigation:** Browse efficiently by Genre (Action, Drama, etc.) and Language.
+- **TV Shows Integration:** Browse popular TV shows fetched dynamically from external APIs.
 
-###  User Personalization
-*   **User Profiles:** customizable profiles with avatars and bio.
-*   **Watchlist & Favorites:** Add movies to your personal collections with one click.
-*   **Comments System:** Engage with the community by leaving comments on movies.
+### User Personalization
+- **Custom Profiles:** Fully customizable user profiles with avatars and personal bios.
+- **Watchlist & Favorites:** Save movies to your personal collections with a single click.
+- **Community Engagement:** Interactive comments system to share your thoughts on movies.
 
 ## Tech Stack
 
-*   **Backend:** Python 3, Django 4.x
-*   **Frontend:** HTML5, CSS3 (Modular), JavaScript (ES6+)
-*   **Libraries:**
-    *   **HTMX:** For seamless, SPA-like interactions without full page reloads.
-    *   **Swiper.js:** For the touch-enabled, responsive sliders.
-    *   **jQuery:** For DOM manipulation and effects.
-*   **Database:** SQLite (Default) / PostgreSQL ready
+**Backend**
+- Python 3
+- Django 4.x
+- SQLite (Default) / PostgreSQL-ready
 
-##  Installation & Setup
+**Frontend**
+- HTML5 & CSS3 (Modular)
+- JavaScript (ES6+)
+- **HTMX:** For seamless, SPA-like interactions without full page reloads
+- **Swiper.js:** Touch-enabled, responsive sliders
+- **jQuery:** Efficient DOM manipulation and effects
+
+---
+
+## Installation & Setup
 
 ### 1. Clone the Repository
 ```bash
@@ -41,7 +66,7 @@ cd MovieRecommendation
 ```
 
 ### 2. Set Up Virtual Environment
-It's recommended to use a virtual environment.
+Using an isolated environment is highly recommended.
 
 **Linux/macOS:**
 ```bash
@@ -61,39 +86,60 @@ pip install -r requirements.txt
 ```
 
 ### 4. Database Setup
-Apply migrations to create the database schema.
+Apply migrations to build the database schema.
 ```bash
 python manage.py migrate
 ```
 
 ### 5. Create Admin User
-To manage movies and users:
+Set up a superuser to manage the platform:
 ```bash
 python manage.py createsuperuser
 ```
 
-### 6. Run the Server
+### 6. Run the Development Server
 ```bash
 python manage.py runserver
 ```
 Visit `http://127.0.0.1:8000/` in your browser.
 
+---
+
 ## Project Structure
 
-*   **`movie/`**: Core application logic.
-    *   `models.py`: Database schemas (Movie, Profile, Comment, etc.).
-    *   `views.py`: Business logic and request handling.
-*   **`templates/`**:
-    *   `auth/`: Login/Signup pages.
-    *   `movies/`: Lists and Detail views.
-    *   `pages/`: Profile, Contact, and static pages.
-    *   `partials/`: Reusable HTMX components (icons, search results).
-*   **`static/`**:
-    *   `css/`: Modular stylesheets (`base.css`, `pages/home.css`, etc.).
-    *   `js/`: Custom scripts and libraries.
+```text
+MovieRecommendation/
+├── imdb_project/      # Main Django project settings
+├── movie/             # Core application logic
+│   ├── models.py      # Database schemas (Movie, Profile, Comment)
+│   └── views.py       # Business logic and request handlers
+├── templates/         # HTML templates
+│   ├── auth/          # Login & Signup pages
+│   ├── movies/        # Movie lists and details
+│   ├── pages/         # Static pages and User profiles
+│   └── partials/      # Reusable HTMX components
+├── static/            # Static assets
+│   ├── css/           # Modular stylesheets
+│   └── js/            # Custom scripts and libraries
+└── db.sqlite3         # Default database
+```
+
+## Docker Support
+
+This project includes Docker configuration for easy deployment.
+```bash
+# Build and run with Docker Compose
+docker-compose up -d --build
+```
+
+---
 
 ## Contributing
 
-Contributions are welcome! Please fork the repository and submit a pull request for any enhancements or bug fixes.
+Contributions make the open-source community an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
----
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
